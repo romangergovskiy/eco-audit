@@ -28,7 +28,27 @@ npm run dev
 
 UI: `http://localhost:5173`
 
-## 2) Что умеет система
+## 2) Деплой
+
+### Backend на Render
+
+1. Создать новый Blueprint/Web Service из репозитория `romangergovskiy/eco-audit`.
+2. Render автоматически прочитает `render.yaml`.
+3. После деплоя скопировать URL backend, например:
+   `https://eco-audit-api.onrender.com`.
+
+### Frontend на Vercel
+
+1. Import Project из GitHub-репозитория `romangergovskiy/eco-audit`.
+2. Root Directory: `frontend`.
+3. Build Command: `npm run build`.
+4. Output Directory: `dist`.
+5. Environment Variable:
+   `VITE_API_URL=https://<render-backend-url>/api/v1/audit`.
+
+После изменения `VITE_API_URL` нужно выполнить redeploy frontend.
+
+## 3) Что умеет система
 
 - принимает набор метрик клиентской части React-приложения;
 - рассчитывает интегральный показатель `ecoScore` от 0 до 100;
@@ -37,7 +57,7 @@ UI: `http://localhost:5173`
 - формирует приоритетные рекомендации (`high`, `medium`, `low`);
 - визуализирует breakdown по 4 категориям: bundle, images, scripts, hosting.
 
-## 3) Пример запроса к API
+## 4) Пример запроса к API
 
 ```bash
 curl -X POST http://localhost:8080/api/v1/audit \

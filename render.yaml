@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: eco-audit-api
+    runtime: go
+    plan: free
+    rootDir: backend
+    buildCommand: go build -o app .
+    startCommand: ./app
+    autoDeploy: true
